@@ -1,0 +1,15 @@
+﻿@model InventariosBLL.DTOs.ProductDTO
+
+@{
+    ViewData["Title"] = "Verificar Stock";
+}
+
+<h2>Stock del Producto</h2>
+
+<div class="card shadow p-4 mt-3">
+    <p><strong>Producto:</strong> @Model.Name</p>
+    <p><strong>Precio:</strong> ₡@Model.Price</p>
+    <p><strong>Stock Disponible:</strong> @Model.Stock</p>
+</div>
+
+<a href="/Products" class="btn btn-primary mt-3">Volver</a>

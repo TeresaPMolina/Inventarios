@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container mt-5">
+
+    <h1 class="text-center mb-5">Sistema de Inventarios</h1>
+
+    <div class="row justify-content-center">
+
+        <!-- Card Productos -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 mb-4">
+                <img src="https://cdn-icons-png.flaticon.com/512/2910/2910791.png"
+                     class="card-img-top p-4" style="height: 180px; object-fit: contain;">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Productos</h4>
+                    <p class="card-text">Consulta, agrega y administra los productos del inventario.</p>
+                    <a href="/Products" class="btn btn-primary w-100">Ir a Productos</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Crear Orden -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 mb-4">
+                <img src="https://cdn-icons-png.flaticon.com/512/3502/3502458.png"
+                     class="card-img-top p-4" style="height: 180px; object-fit: contain;">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Crear Orden</h4>
+                    <p class="card-text">Genera nuevas órdenes restando automáticamente stock.</p>
+                    <a href="/Orders/Create" class="btn btn-success w-100">Nueva Orden</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Ver Órdenes (Opcional si creas vista después) -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0 mb-4">
+                <img src="https://cdn-icons-png.flaticon.com/512/2830/2830302.png"
+                     class="card-img-top p-4" style="height: 180px; object-fit: contain;">
+                <div class="card-body text-center">
+                    <h4 class="card-title">Órdenes</h4>
+                    <p class="card-text">Consulta todas las órdenes registradas.</p>
+                    <a href="/Orders" class="btn btn-dark w-100">Ver Órdenes</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

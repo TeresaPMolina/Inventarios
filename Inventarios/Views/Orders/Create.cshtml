@@ -1,0 +1,57 @@
+﻿@model InventariosBLL.DTOs.OrderCreateDTO
+
+@{
+    ViewData["Title"] = "Crear Orden";
+}
+
+<h1 class="text-center mb-4">📝 Crear Nueva Orden</h1>
+
+<form method="post">
+    <div id="items-container">
+        @for (int i = 0; i < Model.Items.Count; i++)
+        {
+            <div class="row border rounded p-3 shadow-sm mb-3 item-row">
+                <div class="col-md-6">
+                    <label>Producto ID</label>
+                    <input name="Items[@i].ProductId" class="form-control" value="@Model.Items[i].ProductId" />
+                </div>
+                <div class="col-md-6">
+                    <label>Cantidad</label>
+                    <input name="Items[@i].Quantity" class="form-control" value="@Model.Items[i].Quantity" />
+                </div>
+            </div>
+        }
+    </div>
+
+    <button type="button" class="btn btn-secondary mb-3" onclick="addItem()">➕ Agregar Producto</button>
+
+    <div>
+        <button class="btn btn-success">Crear Orden</button>
+        <a href="/Orders/Index" class="btn btn-danger">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        let index = @Model.Items.Count;
+
+        function addItem() {
+            let container = document.getElementById("items-container");
+
+            let html = `
+            <div class="row border rounded p-3 shadow-sm mb-3 item-row">
+                <div class="col-md-6">
+                    <label>Producto ID</label>
+                    <input name="Items[\${index}].ProductId" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label>Cantidad</label>
+                    <input name="Items[\${index}].Quantity" class="form-control" />
+                </div>
+            </div>`;
+
+            container.insertAdjacentHTML("beforeend", html);
+            index++;
+        }
+    </script>
+}

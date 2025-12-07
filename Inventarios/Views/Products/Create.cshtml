@@ -1,0 +1,27 @@
+﻿@model InventariosBLL.DTOs.ProductCreateDTO
+
+@{
+    ViewData["Title"] = "Nuevo Producto";
+}
+
+<h2 class="mb-4">Agregar Producto</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Precio</label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Stock</label>
+        <input asp-for="Stock" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a href="/Products" class="btn btn-secondary">Cancelar</a>
+</form>

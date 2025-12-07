@@ -1,0 +1,34 @@
+﻿@model InventariosBLL.DTOs.OrderDTO
+
+@{
+    ViewData["Title"] = "Detalle de Orden";
+}
+
+<h2 class="mb-4">🧾 Detalle de la Orden #@Model.Id</h2>
+
+<p><strong>Fecha:</strong> @Model.CreatedAt</p>
+<p><strong>Cancelada:</strong> @(Model.IsCanceled ? "Sí" : "No")</p>
+
+<h4 class="mt-4">Productos</h4>
+
+<table class="table table-bordered shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Producto ID</th>
+            <th>Cantidad</th>
+            <th>Precio</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Items)
+        {
+            <tr>
+                <td>@item.ProductId</td>
+                <td>@item.Quantity</td>
+                <td>₡@item.Price</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="/Orders" class="btn btn-primary">Volver</a>

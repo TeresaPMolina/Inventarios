@@ -1,0 +1,35 @@
+﻿@model IEnumerable<InventariosBLL.DTOs.OrderDTO>
+
+@{
+    ViewData["Title"] = "Órdenes";
+}
+
+<h2 class="mb-4 text-center">Listado de Órdenes</h2>
+
+<div class="text-end mb-3">
+    <a class="btn btn-primary" href="/Orders/Create">➕ Crear Nueva Orden</a>
+</div>
+
+<table class="table table-bordered table-striped shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Fecha</th>
+            <th>Total</th>
+            <th class="text-center">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var o in Model)
+        {
+            <tr>
+                <td>@o.Id</td>
+                <td>@o.OrderDate.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>₡@o.Total</td>
+                <td class="text-center">
+                    <a class="btn btn-info btn-sm" href="/Orders/Details/@o.Id">Detalles</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

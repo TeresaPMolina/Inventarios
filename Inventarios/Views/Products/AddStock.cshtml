@@ -1,0 +1,25 @@
+﻿@{
+    ViewData["Title"] = "Agregar Stock";
+}
+
+<h1 class="mb-3">Agregar stock para: @ViewBag.ProductName</h1>
+
+<form method="post" asp-action="AddStockConfirmed">
+    <input type="hidden" name="id" value="@ViewBag.ProductId" />
+    <div class="mb-3">
+        <label>Cantidad a agregar:</label>
+        <input type="number" name="Amount" class="form-control" min="1" required />
+    </div>
+    <button type="submit" class="btn btn-success">Agregar</button>
+    <a href="/Products/Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="text-danger mt-2">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div>@error.ErrorMessage</div>
+        }
+    </div>
+}

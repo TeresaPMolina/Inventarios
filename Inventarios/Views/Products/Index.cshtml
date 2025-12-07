@@ -1,0 +1,51 @@
+﻿@model IEnumerable<InventariosBLL.DTOs.ProductDTO>
+
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<h1 class="mb-4 text-center">Listado de Productos</h1>
+
+<div class="text-end mb-3">
+    <a href="/Products/Create" class="btn btn-primary">➕ Agregar Producto</a>
+</div>
+
+@if (TempData["msg"] != null)
+{
+    <div class="alert alert-info">@TempData["msg"]</div>
+}
+
+@if (ViewBag.StockMsg != null)
+{
+    <div class="alert alert-info">@ViewBag.StockMsg</div>
+}
+
+<table class="table table-hover shadow-sm">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th class="text-center">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Name</td>
+                <td>₡@p.Price</td>
+                <td>@p.Stock</td>
+                <td class="text-center">
+                    <a href="/Products/Edit/@p.Id" class="btn btn-sm btn-warning">Editar</a>
+
+                    
+                    <a href="/Products/AddStock/@p.Id" class="btn btn-sm btn-success">➕ Sumar Stock</a>
+
+                   
+                    <a href="/Products/CheckStock/@p.Id" class="btn btn-sm btn-info">✔ Verificar Stock</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

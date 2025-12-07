@@ -1,0 +1,20 @@
+﻿@model InventariosBLL.DTOs.OrderCreateDTO
+
+<h2>Crear Orden</h2>
+
+<form method="post">
+
+    <h4>Productos disponibles</h4>
+
+    @foreach (var p in (List<InventariosBLL.DTOs.ProductDTO>)ViewBag.Products)
+    {
+        <div class="form-group">
+            <label>@p.Name (Stock: @p.Stock)</label>
+            <input type="number" name="Items[@p.Id].Quantity" class="form-control" placeholder="Cantidad" />
+            <input type="hidden" name="Items[@p.Id].ProductId" value="@p.Id" />
+        </div>
+        <br />
+    }
+
+    <button class="btn btn-success">Crear Orden</button>
+</form>
